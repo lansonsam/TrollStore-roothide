@@ -3,6 +3,8 @@ name: Build TrollStore Lite (roothide)
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
       - "roothide-*"
 
@@ -11,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     env:
       THEOS: ${{ github.workspace }}/theos
       SDK_VERSION: "16.5"
